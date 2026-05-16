@@ -1,0 +1,240 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sorry Bebu ❤️</title>
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }body{
+  background: linear-gradient(135deg,#120018,#2a0035,#000000);
+  min-height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  padding:20px;
+  text-align:center;
+}
+
+h1{
+  font-size:34px;
+  margin-bottom:10px;
+  color:#ff7ac6;
+  animation: glow 2s infinite alternate;
+}
+
+.subtitle{
+  opacity:0.8;
+  margin-bottom:30px;
+  font-size:15px;
+}
+
+.card{
+  background: rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius:24px;
+  padding:20px;
+  margin:16px 0;
+  cursor:pointer;
+  transition:0.4s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.card:hover{
+  transform:scale(1.03);
+}
+
+.tap{
+  color:#ff9ed6;
+  font-size:14px;
+}
+
+.hidden-msg{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.6s ease;
+  font-size:18px;
+  margin-top:0;
+  line-height:1.6;
+}
+
+.card.open .hidden-msg{
+  max-height:300px;
+  margin-top:18px;
+}
+
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation: float 5s linear infinite;
+  opacity:0.5;
+}
+
+@keyframes float{
+  from{
+    transform:translateY(100vh) rotate(0deg);
+  }
+  to{
+    transform:translateY(-120vh) rotate(360deg);
+  }
+}
+
+@keyframes glow{
+  from{ text-shadow:0 0 10px #ff5eb7; }
+  to{ text-shadow:0 0 25px #ffb1dd; }
+}
+
+.final{
+  margin-top:25px;
+  font-size:18px;
+  color:#ffd1ea;
+  opacity:0;
+  transition:1s;
+}
+
+.show{
+  opacity:1;
+}
+
+  </style>
+</head>
+<body><div id="qrScreen" style="position:fixed; inset:0; background:black; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:9999;"><div style="background:white; padding:18px; border-radius:22px;">
+<img src="https://api.qrserver.com/v1/create-qr-code/?size=230x230&data=SorryBebu" width="230">
+</div><div style="margin-top:22px; font-size:22px; color:#ff69b4;">
+Scan to Open ❤️
+</div></div><!-- SCREEN 1 --><div class="screen active" id="screen1"><img src="https://media.tenor.com/s8fJ8HFcendAAAAi/panda-love.gif" style="width:170px; margin-top:20px;"><div class="cutie">
+Hey cutiepie
+</div><div class="sub">
+Do you even know how cute you are? ❤️
+</div><button class="btn" onclick="nextScreen(1,2)">
+let's check 👀
+</button></div><!-- SCREEN 2 --><div class="screen" id="screen2"><div class="sub" style="font-size:30px;">
+Measuring your cuteness... ⏳
+</div><div class="cutie">
+120%
+</div><div class="progress-box"><div class="bar">
+<div class="fill"></div>
+</div><div class="warning">
+⚠ WARNING: TOO CUTE TO HANDLE
+</div><button class="btn" onclick="nextScreen(2,3)">
+Continue →
+</button></div>
+</div><!-- SCREEN 3 --><div class="screen" id="screen3"><div class="cutie" style="font-size:42px;">
+Tap To Reveal 💌
+</div><div class="card" onclick="toggle(this)">
+💖 Tap Here
+<div class="hidden">
+Sorry Bebu... 😔<br>
+kadhi kadhi mi tula hurt karto...
+</div>
+</div><div class="card" onclick="toggle(this)">
+🌸 One More
+<div class="hidden">
+Tu radtes tevha kharach khup vait vatta... 🥺
+</div>
+</div><div class="card" onclick="toggle(this)">
+✨ Open Me
+<div class="hidden">
+Manapasun sorry Bebu... ❤️
+</div>
+</div><div class="card" onclick="toggle(this)">
+🫶 Last One
+<div class="hidden">
+Punha asa nahi honar...<br>
+please maaf kar na 😔❤️
+</div>
+</div><button class="btn" onclick="nextScreen(3,4)">
+Next ❤️
+</button></div><!-- SCREEN 4 --><div class="screen" id="screen4"><div class="cutie" style="font-size:45px;">
+A little note for you
+</div><div class="note-box"><div class="tap-heart" onclick="startTyping()">
+❤
+</div><div style="margin-top:12px;">
+Tap to open
+</div></div><div class="typing" id="typing"></div></div><script>
+
+setTimeout(()=>{
+document.getElementById('qrScreen').style.display='none';
+},3000);
+
+function nextScreen(current,next){
+document.getElementById('screen'+current).classList.remove('active');
+document.getElementById('screen'+next).classList.add('active');
+}
+
+function toggle(card){
+let hidden=card.querySelector('.hidden');
+hidden.style.display='block';
+}
+
+const message = `Bebu... ❤️
+
+Mala mahit ahe kadhi kadhi
+mi tula hurt karto...
+aani kadhi kadhi
+majhya words mule tu radtes pn... 😔
+
+Tyasathi kharach
+manapasun sorry...
+
+Maza intention kadich
+tula upset karaycha nasto...
+pan unknowingly mi tula hurt karto
+aani nantar mala swatahlach khup vait vatta... 🥺
+
+Trust me...
+tu rusaleli astes tevha
+sagla blank vatta...
+
+Phone hatat asto,
+notifications yet astat,
+pan wait fkt tujhya message cha asto ❤️
+
+Tujha smile mazya mood sathi
+magic sarkha ahe ✨
+
+“Tu hastes tevha
+life beautiful vatte...
+aani tu rusaleli astes tevha
+sagle colors fade hotat...” 🥺❤️
+
+Aani ek choti shayari fakt tujhyasathi... ✨
+
+“Tu rusaleli astes tevha
+shabda pn adhure vattat...
+aani tu hastes na Bebu,
+tevha maze sagle divas sundar vattat ❤️✨”
+
+Please maaf kar na Bebu... ❤️`;
+
+let i=0;
+
+function startTyping(){
+const typing=document.getElementById('typing');
+typing.innerHTML='';
+i=0;
+
+let interval=setInterval(()=>{
+typing.innerHTML += message.charAt(i);
+i++;
+
+if(i>=message.length){
+clearInterval(interval);
+}
+},40);
+}
+
+</script></body>
+</html>
